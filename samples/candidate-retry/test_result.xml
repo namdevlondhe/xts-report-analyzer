@@ -1,0 +1,297 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no' ?><?xml-stylesheet type="text/xsl" href="compatibility_result.xsl"?>
+<Result start="1796310000000" end="1796310211086" start_display="1796310000000" end_display="1796310211086" command_line_args="cts --retry 0" devices="IVIREF0001" host_name="lab-runner-07" os_name="Linux" os_version="6.8.0" os_arch="amd64" java_vendor="Eclipse Adoptium" java_version="17.0.13" suite_name="CTS" suite_variant="CTS" suite_version="15_r3" suite_plan="cts" suite_build_number="12650638" report_version="5.0">
+  <Build build_abis="x86_64,x86" build_abis_32="x86" build_abis_64="x86_64" build_board="ivi_ref" build_brand="example" build_device="ivi_ref" build_fingerprint="example/ivi_ref_x86_64/ivi_ref:15/AP3A.241205.015/1204:userdebug/test-keys" build_id="AP3A.241205.015" build_manufacturer="Example" build_model="IVI Reference x86_64" build_product="ivi_ref_x86_64" build_tags="test-keys" build_type="userdebug" build_version_base_os="" build_version_incremental="1204" build_version_release="15" build_version_sdk="35" build_version_security_patch="2026-11-05" />
+  <Summary pass="3" failed="17" modules_done="5" modules_total="6" />
+  <Module name="CtsBluetoothTestCases" abi="x86_64" runtime="2401" done="false" pass="0" total_tests="0">
+    <Reason message="Instrumentation run failed due to 'Process crashed.'" error_name="INSTRUMENTATION_CRASH" error_code="520200" />
+  </Module>
+  <Module name="CtsCarTestCases" abi="x86_64" runtime="42944" done="true" pass="0" total_tests="8">
+    <TestCase name="android.car.cts.CarPropertyManagerTest">
+      <Test result="fail" name="testUpdateDefaultInvalidArgs">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testUpdateDefaultInvalidArgs(CarPropertyManagerTest.java:759)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testUpdateDefaultInvalidArgs.zip" />
+        <Logcat file_name="logcat-testUpdateDefaultInvalidArgs.txt" />
+      </Test>
+      <Test result="fail" name="testQueryTimeoutConcurrently">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testQueryTimeoutConcurrently(CarPropertyManagerTest.java:1095)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testQueryTimeoutConcurrently.zip" />
+        <Logcat file_name="logcat-testQueryTimeoutConcurrently.txt" />
+      </Test>
+      <Test result="fail" name="testApplyValueWithNull">
+        <Failure message="java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyValueWithNull(CarPropertyManagerTest.java:1062)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testApplyValueWithNull.zip" />
+        <Logcat file_name="logcat-testApplyValueWithNull.txt" />
+      </Test>
+      <Test result="fail" name="testApplyConfigAfterRelease">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyConfigAfterRelease(CarPropertyManagerTest.java:1431)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testApplyConfigAfterRelease.zip" />
+        <Logcat file_name="logcat-testApplyConfigAfterRelease.txt" />
+      </Test>
+      <Test result="fail" name="testSetRangeWithNull">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testSetRangeWithNull(CarPropertyManagerTest.java:882)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testSetRangeWithNull.zip" />
+        <Logcat file_name="logcat-testSetRangeWithNull.txt" />
+      </Test>
+      <Test result="fail" name="testCreateRangeConcurrently">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testCreateRangeConcurrently(CarPropertyManagerTest.java:1596)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testCreateRangeConcurrently.zip" />
+        <Logcat file_name="logcat-testCreateRangeConcurrently.txt" />
+      </Test>
+      <Test result="fail" name="testReleaseTimeoutTwice">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testReleaseTimeoutTwice(CarPropertyManagerTest.java:1774)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testReleaseTimeoutTwice.zip" />
+        <Logcat file_name="logcat-testReleaseTimeoutTwice.txt" />
+      </Test>
+      <Test result="fail" name="testRegisterCallbackWithVariableUpdateRate">
+        <Failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change">
+          <StackTrace>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testRegisterCallbackWithVariableUpdateRate(CarPropertyManagerTest.java:1725)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testRegisterCallbackWithVariableUpdateRate.zip" />
+        <Logcat file_name="logcat-testRegisterCallbackWithVariableUpdateRate.txt" />
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="CtsLocationFineTestCases" abi="x86_64" runtime="21328" done="true" pass="0" total_tests="1">
+    <TestCase name="android.location.cts.fine.LocationManagerFineTest">
+      <Test result="fail" name="testReleaseOwnerForAllAreas">
+        <Failure message="java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;">
+          <StackTrace>java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at android.location.cts.fine.LocationManagerFineTest.testReleaseOwnerForAllAreas(LocationManagerFineTest.java:612)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testReleaseOwnerForAllAreas.zip" />
+        <Logcat file_name="logcat-testReleaseOwnerForAllAreas.txt" />
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="CtsMediaAudioTestCases" abi="x86_64" runtime="30873" done="true" pass="0" total_tests="5">
+    <TestCase name="android.media.audio.cts.AudioManagerTest">
+      <Test result="fail" name="testCreateRequestTwice">
+        <Failure message="java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=4124, uid=10146 requires android.permission.MODIFY_AUDIO_ROUTING">
+          <StackTrace>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=4124, uid=10146 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testCreateRequestTwice(AudioManagerTest.java:421)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testCreateRequestTwice.zip" />
+        <Logcat file_name="logcat-testCreateRequestTwice.txt" />
+      </Test>
+      <Test result="fail" name="testApplyCallbackWithNull">
+        <Failure message="java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8476, uid=10189 requires android.permission.MODIFY_AUDIO_ROUTING">
+          <StackTrace>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8476, uid=10189 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testApplyCallbackWithNull(AudioManagerTest.java:875)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testApplyCallbackWithNull.zip" />
+        <Logcat file_name="logcat-testApplyCallbackWithNull.txt" />
+      </Test>
+      <Test result="fail" name="testVerifyAreaForAllAreas">
+        <Failure message="java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=6412, uid=10073 requires android.permission.MODIFY_AUDIO_ROUTING">
+          <StackTrace>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=6412, uid=10073 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testVerifyAreaForAllAreas(AudioManagerTest.java:207)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testVerifyAreaForAllAreas.zip" />
+        <Logcat file_name="logcat-testVerifyAreaForAllAreas.txt" />
+      </Test>
+    </TestCase>
+    <TestCase name="android.media.audio.cts.AudioFocusTest">
+      <Test result="fail" name="testCheckCallbackInvalidArgs">
+        <Failure message="java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=2476, uid=10157 requires android.permission.MODIFY_AUDIO_ROUTING">
+          <StackTrace>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=2476, uid=10157 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioFocusTest.testCheckCallbackInvalidArgs(AudioFocusTest.java:627)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testCheckCallbackInvalidArgs.zip" />
+        <Logcat file_name="logcat-testCheckCallbackInvalidArgs.txt" />
+      </Test>
+      <Test result="fail" name="testApplyTimeoutConcurrently">
+        <Failure message="java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8869, uid=10137 requires android.permission.MODIFY_AUDIO_ROUTING">
+          <StackTrace>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8869, uid=10137 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioFocusTest.testApplyTimeoutConcurrently(AudioFocusTest.java:491)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testApplyTimeoutConcurrently.zip" />
+        <Logcat file_name="logcat-testApplyTimeoutConcurrently.txt" />
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="CtsMediaDecoderTestCases" abi="x86_64" runtime="28946" done="true" pass="0" total_tests="3">
+    <TestCase name="android.media.decoder.cts.DecoderTest">
+      <Test result="fail" name="testRegisterListener">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testRegisterListener(DecoderTest.java:2190)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testRegisterListener.zip" />
+        <Logcat file_name="logcat-testRegisterListener.txt" />
+      </Test>
+      <Test result="fail" name="testHandleBoundsWhenDisabled">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testHandleBoundsWhenDisabled(DecoderTest.java:1189)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testHandleBoundsWhenDisabled.zip" />
+        <Logcat file_name="logcat-testHandleBoundsWhenDisabled.txt" />
+      </Test>
+      <Test result="fail" name="testUpdateDefaultInvalidArgs">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testUpdateDefaultInvalidArgs(DecoderTest.java:2098)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testUpdateDefaultInvalidArgs.zip" />
+        <Logcat file_name="logcat-testUpdateDefaultInvalidArgs.txt" />
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="CtsViewTestCases" abi="x86_64" runtime="24594" done="true" pass="3" total_tests="3">
+    <TestCase name="android.view.cts.WindowTest">
+      <Test result="pass" name="testGetListenerForAllAreas" />
+      <Test result="pass" name="testUpdateTimeoutTwice" />
+      <Test result="pass" name="testCheckOwnerWhenDisabled" />
+    </TestCase>
+  </Module>
+</Result>

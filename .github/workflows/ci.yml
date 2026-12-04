@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Static analysis
+        run: ./gradlew detekt
+
+      - name: Unit tests (also checks that docs/sample-report is up to date)
+        run: ./gradlew test
+
+      - name: Samples are reproducible
+        run: |
+          python3 scripts/make_samples.py
+          git diff --exit-code samples/
+
+      - name: Build the CLI
+        run: ./gradlew installDist distZip
+
+      - name: Run the CLI on the samples (they fail the gate on purpose)
+        run: |
+          set +e
+          build/install/xts-report/bin/xts-report samples/candidate samples/candidate-retry \
+            --baseline samples/baseline --known-failures samples/known-failures.txt \
+            --today 2026-12-04 --out build/sample-report
+          status=$?
+          set -e
+          cat build/sample-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+          test "$status" -eq 1
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: |
+            build/sample-report/
+            build/reports/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: xts-report-cli
+          path: build/distributions/*.zip

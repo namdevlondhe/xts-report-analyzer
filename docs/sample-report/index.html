@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTS 15_r3 report</title>
+<style>
+:root {
+  --bg: #f7f8fa; --card: #fff; --fg: #1c2330; --muted: #5d6878; --line: #dfe3ea;
+  --pass: #2f9e6b; --fail: #d64545; --other: #a3acb9; --warn: #b7791f; --known: #5b6cc2; --accent: #2563c9;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11151c; --card: #19202a; --fg: #e6e9ef; --muted: #97a1b0; --line: #2b3442;
+    --pass: #46b483; --fail: #ef6b6b; --other: #5d6878; --warn: #d9a441; --known: #8796e6; --accent: #7aa7f0;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+
+header h1 { font-size: 20px; margin: 2px 0 12px; word-break: break-all; }
+.eyebrow { margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 600; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0 0 12px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; word-break: break-all; }
+.gate { display: inline-block; padding: 6px 12px; border-radius: 6px; font-weight: 600; margin: 4px 0; }
+.gate.ok { background: color-mix(in srgb, var(--pass) 16%, transparent); color: var(--pass); }
+.gate.bad { background: color-mix(in srgb, var(--fail) 14%, transparent); color: var(--fail); }
+.warning { border-left: 3px solid var(--warn); padding: 4px 10px; margin: 6px 0; color: var(--muted); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 20px 0; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; }
+.tile .label { color: var(--muted); font-size: 13px; }
+.tile .value { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .detail { color: var(--muted); font-size: 12px; }
+.tile.bad .value { color: var(--fail); }
+.tile.warn .value { color: var(--warn); }
+
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 16px 0; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 14px; margin: 14px 0 6px; }
+.lead, .muted { color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.sortable th { cursor: pointer; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.bad { color: var(--fail); font-weight: 600; }
+.scroll { overflow-x: auto; }
+.bar { display: flex; width: 140px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); }
+.bar .p { background: var(--pass); }
+.bar .f { background: var(--fail); }
+.bar .o { background: var(--other); }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.tag.bad { color: var(--fail); border-color: var(--fail); }
+.tag.warn { color: var(--warn); border-color: var(--warn); }
+.tag.known { color: var(--known); border-color: var(--known); }
+.tag.change { color: var(--accent); border-color: var(--accent); }
+.test { display: inline-flex; flex-direction: column; }
+.test .muted { font-size: 12px; }
+ul.tests { list-style: none; padding: 0; margin: 8px 0; }
+ul.tests li { padding: 3px 0; }
+
+.cluster { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.cluster summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.cluster summary code { flex: 1; min-width: 200px; word-break: break-word; }
+.count { background: var(--fail); color: #fff; border-radius: 999px; padding: 0 8px; font-weight: 700; font-size: 13px; }
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; overflow-x: auto; max-height: 320px; white-space: pre; }
+td details summary { cursor: pointer; word-break: break-word; }
+.filter { width: 100%; max-width: 420px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); margin: 0 0 8px; font: inherit; }
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+</style></head><body><main>
+<header>
+<p class="eyebrow">CTS 15_r3 · plan cts</p>
+<h1>example/ivi_ref_x86_64/ivi_ref:15/AP3A.241205.015/1204:userdebug/test-keys</h1>
+<dl class="meta">
+<dt>Device</dt><dd>IVI Reference x86_64 / ivi_ref</dd>
+<dt>Android</dt><dd>15 · API 35 · userdebug</dd>
+<dt>ABIs</dt><dd>x86_64,x86</dd>
+<dt>Ran</dt><dd>2026-12-03 08:00 UTC, 7 h 3 min</dd>
+<dt>Inputs</dt><dd>samples/candidate/test_result.xml<br>samples/candidate-retry/test_result.xml</dd>
+<dt>Baseline</dt><dd>example/ivi_ref_x86_64/ivi_ref:15/AP3A.241105.008/1201:userdebug/test-keys</dd>
+</dl>
+<p class="gate bad">Gate failed <code>--fail-on unknown</code>: 10 failing test(s) not in the known-failures list; 3 known failure(s) past their fix-by date; 1 module(s) did not finish</p>
+</header>
+<div class="tiles">
+<div class="tile "><span class="label">Pass rate</span><span class="value">93.56%</span><span class="detail">-3.07 pp vs baseline</span></div>
+<div class="tile bad"><span class="label">Failing tests</span><span class="value">18</span><span class="detail">13 need triage</span></div>
+<div class="tile bad"><span class="label">Regressions</span><span class="value">13</span><span class="detail">2 fixed</span></div>
+<div class="tile bad"><span class="label">Modules not finished</span><span class="value">1</span><span class="detail">of 22 module runs</span></div>
+<div class="tile warn"><span class="label">Flaky</span><span class="value">3</span><span class="detail">passed only on retry</span></div>
+<div class="tile "><span class="label">Root causes</span><span class="value">5</span><span class="detail">distinct failure signatures</span></div>
+</div>
+<section><h2>Against the baseline</h2>
+<p class="lead"><b>13</b> regressions · <b>1</b> new, failing · <b>4</b> still failing · <b>2</b> fixed · <b>1</b> new tests</p>
+<h3>Regressions</h3><ul class="tests">
+<li><a href="#t-822881b0"><span class="test"><code>BluetoothAdapterTest#testHandlePermissionWhenDisabled</code><span class="muted">x86_64 CtsBluetoothTestCases</span></span></a></li>
+<li><a href="#t-5f1eebdb"><span class="test"><code>CarPropertyManagerTest#testApplyConfigAfterRelease</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-bd6ff250"><span class="test"><code>CarPropertyManagerTest#testApplyValueWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-82edeea5"><span class="test"><code>CarPropertyManagerTest#testCreateRangeConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-ee3e02bd"><span class="test"><code>CarPropertyManagerTest#testQueryTimeoutConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-603622ce"><span class="test"><code>CarPropertyManagerTest#testReleaseTimeoutTwice</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-71f549a8"><span class="test"><code>CarPropertyManagerTest#testSetRangeWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-bb82063c"><span class="test"><code>CarPropertyManagerTest#testUpdateDefaultInvalidArgs</code><span class="muted">x86_64 CtsCarTestCases</span></span></a></li>
+<li><a href="#t-f6b61d61"><span class="test"><code>AudioFocusTest#testApplyTimeoutConcurrently</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a></li>
+<li><a href="#t-6ae395f1"><span class="test"><code>AudioFocusTest#testCheckCallbackInvalidArgs</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a></li>
+<li><a href="#t-cf4bdc4b"><span class="test"><code>AudioManagerTest#testApplyCallbackWithNull</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a></li>
+<li><a href="#t-72fa24ea"><span class="test"><code>AudioManagerTest#testCreateRequestTwice</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a></li>
+<li><a href="#t-baf8f1b3"><span class="test"><code>AudioManagerTest#testVerifyAreaForAllAreas</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a></li>
+</ul>
+<h3>Finished in the baseline, not now</h3><ul>
+<li><code>x86_64 CtsBluetoothTestCases</code></li>
+</ul>
+<h3>Tests with no result now</h3><table>
+<thead><tr><th>Module</th><th class="num">Tests</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>x86_64 CtsBluetoothTestCases</code></td><td class="num">13</td><td>the module did not finish or did not run</td></tr>
+</tbody></table>
+</section>
+<section><h2>Failures by root cause</h2>
+<p class="lead">Failures with the same exception, message shape and origin are grouped. Numbers, IDs and quoted values are masked.</p>
+<details class="cluster" open>
+<summary><span class="count">8</span><code>AssertionError: Timed out after &lt;n&gt; ms waiting for property &lt;hex&gt; (area &lt;hex&gt;) to change @ PropertyEventCollector.awaitChange</code><span class="muted">1 module</span></summary>
+<ul class="tests">
+<li><a href="#t-5f1eebdb"><span class="test"><code>CarPropertyManagerTest#testApplyConfigAfterRelease</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-bd6ff250"><span class="test"><code>CarPropertyManagerTest#testApplyValueWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-82edeea5"><span class="test"><code>CarPropertyManagerTest#testCreateRangeConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-ee3e02bd"><span class="test"><code>CarPropertyManagerTest#testQueryTimeoutConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-a86ff593"><span class="test"><code>CarPropertyManagerTest#testRegisterCallbackWithVariableUpdateRate</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="not in the baseline, fails now">New, failing</span></li>
+<li><a href="#t-603622ce"><span class="test"><code>CarPropertyManagerTest#testReleaseTimeoutTwice</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-71f549a8"><span class="test"><code>CarPropertyManagerTest#testSetRangeWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-bb82063c"><span class="test"><code>CarPropertyManagerTest#testUpdateDefaultInvalidArgs</code><span class="muted">x86_64 CtsCarTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+</ul>
+<p class="muted">Example: <span class="test"><code>CarPropertyManagerTest#testApplyConfigAfterRelease</code><span class="muted">x86_64 CtsCarTestCases</span></span></p>
+<pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyConfigAfterRelease(CarPropertyManagerTest.java:1431)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre>
+</details>
+<details class="cluster">
+<summary><span class="count">5</span><code>SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=&lt;n&gt;, uid=&lt;n&gt; requires android.permission.MODIFY_AUDIO_ROUTING @ AudioManager.setPreferredDeviceForStrategy</code><span class="muted">1 module</span></summary>
+<ul class="tests">
+<li><a href="#t-f6b61d61"><span class="test"><code>AudioFocusTest#testApplyTimeoutConcurrently</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a> <span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-6ae395f1"><span class="test"><code>AudioFocusTest#testCheckCallbackInvalidArgs</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a> <span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-cf4bdc4b"><span class="test"><code>AudioManagerTest#testApplyCallbackWithNull</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a> <span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-72fa24ea"><span class="test"><code>AudioManagerTest#testCreateRequestTwice</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a> <span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+<li><a href="#t-baf8f1b3"><span class="test"><code>AudioManagerTest#testVerifyAreaForAllAreas</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></a> <span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></li>
+</ul>
+<p class="muted">Example: <span class="test"><code>AudioFocusTest#testApplyTimeoutConcurrently</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></p>
+<pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8869, uid=10137 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioFocusTest.testApplyTimeoutConcurrently(AudioFocusTest.java:491)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre>
+</details>
+<details class="cluster">
+<summary><span class="count">3</span><code>AssertionFailedError: decoder output mismatch at frame &lt;n&gt;: PSNR &lt;n&gt; dB is below &lt;n&gt; dB @ DecoderTest.compareFrames</code><span class="muted">1 module</span></summary>
+<ul class="tests">
+<li><a href="#t-8bafed49"><span class="test"><code>DecoderTest#testHandleBoundsWhenDisabled</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></a> <span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></li>
+<li><a href="#t-86c1e44d"><span class="test"><code>DecoderTest#testRegisterListener</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></a> <span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></li>
+<li><a href="#t-fe12d0f2"><span class="test"><code>DecoderTest#testUpdateDefaultInvalidArgs</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></a> <span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></li>
+</ul>
+<p class="muted">Example: <span class="test"><code>DecoderTest#testHandleBoundsWhenDisabled</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></p>
+<pre>junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testHandleBoundsWhenDisabled(DecoderTest.java:1189)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre>
+</details>
+<details class="cluster">
+<summary><span class="count">1</span><code>AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt; @ LocationManagerFineTest.testReleaseOwnerForAllAreas</code><span class="muted">1 module</span></summary>
+<ul class="tests">
+<li><a href="#t-4255a27c"><span class="test"><code>LocationManagerFineTest#testReleaseOwnerForAllAreas</code><span class="muted">x86_64 CtsLocationFineTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="failed in the baseline too">Still failing</span></li>
+</ul>
+<p class="muted">Example: <span class="test"><code>LocationManagerFineTest#testReleaseOwnerForAllAreas</code><span class="muted">x86_64 CtsLocationFineTestCases</span></span></p>
+<pre>java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at android.location.cts.fine.LocationManagerFineTest.testReleaseOwnerForAllAreas(LocationManagerFineTest.java:612)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre>
+</details>
+<details class="cluster">
+<summary><span class="count">1</span><code>Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.'…'. Check device logcat for details @ BluetoothAdapterTest.testHandlePermissionWhenDisabled</code><span class="muted">1 module</span></summary>
+<ul class="tests">
+<li><a href="#t-822881b0"><span class="test"><code>BluetoothAdapterTest#testHandlePermissionWhenDisabled</code><span class="muted">x86_64 CtsBluetoothTestCases</span></span></a> <span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span> <span class="tag">incomplete</span></li>
+</ul>
+<p class="muted">Example: <span class="test"><code>BluetoothAdapterTest#testHandlePermissionWhenDisabled</code><span class="muted">x86_64 CtsBluetoothTestCases</span></span></p>
+<pre>Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.''. Check device logcat for details
+	at android.bluetooth.cts.BluetoothAdapterTest.testHandlePermissionWhenDisabled(BluetoothAdapterTest.java:1)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre>
+</details>
+</section>
+<section><h2>Modules</h2>
+<input class="filter" type="search" placeholder="Filter modules" data-filter="modules" aria-label="Filter modules">
+<div class="scroll"><table id="modules" class="sortable"><thead><tr>
+<th>Module</th><th>ABI</th><th class="num">Pass</th><th class="num">Fail</th><th class="num">Other</th><th>Result</th><th class="num">Time</th></tr></thead><tbody>
+<tr><td><code>CtsAppTestCases</code></td><td>x86_64</td><td class="num">26</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="140173">2 min 20 s</td></tr>
+<tr><td><code>CtsBluetoothTestCases</code> <span class="tag bad" title="Instrumentation run failed due to 'Process crashed.'">not finished</span></td><td>x86_64</td><td class="num">10</td><td class="num bad">1</td><td class="num">0</td><td><span class="bar" data-sort="90"><span class="p" style="flex-grow:909"></span><span class="f" style="flex-grow:90"></span></span></td><td class="num" data-sort="66725">1 min 6 s</td></tr>
+<tr><td><code>CtsCameraTestCases</code></td><td>x86_64</td><td class="num">2</td><td class="num">0</td><td class="num">8</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:200"></span><span class="o" style="flex-grow:800"></span></span></td><td class="num" data-sort="60212">1 min 0 s</td></tr>
+<tr><td><code>CtsCarBuiltinApiTestCases</code></td><td>x86_64</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="53881">53 s</td></tr>
+<tr><td><code>CtsCarTestCases</code></td><td>x86_64</td><td class="num">48</td><td class="num bad">8</td><td class="num">0</td><td><span class="bar" data-sort="142"><span class="p" style="flex-grow:857"></span><span class="f" style="flex-grow:142"></span></span></td><td class="num" data-sort="291177">4 min 51 s</td></tr>
+<tr><td><code>CtsDisplayTestCases</code></td><td>x86_64</td><td class="num">13</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="77498">1 min 17 s</td></tr>
+<tr><td><code>CtsGraphicsTestCases</code></td><td>x86</td><td class="num">33</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="171445">2 min 51 s</td></tr>
+<tr><td><code>CtsGraphicsTestCases</code></td><td>x86_64</td><td class="num">33</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="175052">2 min 55 s</td></tr>
+<tr><td><code>CtsInputMethodTestCases</code></td><td>x86_64</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="49281">49 s</td></tr>
+<tr><td><code>CtsLocationFineTestCases</code></td><td>x86_64</td><td class="num">11</td><td class="num bad">1</td><td class="num">0</td><td><span class="bar" data-sort="83"><span class="p" style="flex-grow:916"></span><span class="f" style="flex-grow:83"></span></span></td><td class="num" data-sort="101414">1 min 41 s</td></tr>
+<tr><td><code>CtsMediaAudioTestCases</code></td><td>x86_64</td><td class="num">34</td><td class="num bad">5</td><td class="num">0</td><td><span class="bar" data-sort="128"><span class="p" style="flex-grow:871"></span><span class="f" style="flex-grow:128"></span></span></td><td class="num" data-sort="190928">3 min 10 s</td></tr>
+<tr><td><code>CtsMediaDecoderTestCases</code></td><td>x86_64</td><td class="num">15</td><td class="num bad">3</td><td class="num">0</td><td><span class="bar" data-sort="166"><span class="p" style="flex-grow:833"></span><span class="f" style="flex-grow:166"></span></span></td><td class="num" data-sort="134858">2 min 14 s</td></tr>
+<tr><td><code>CtsOsTestCases</code></td><td>x86</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="59005">59 s</td></tr>
+<tr><td><code>CtsOsTestCases</code></td><td>x86_64</td><td class="num">15</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="77095">1 min 17 s</td></tr>
+<tr><td><code>CtsPermissionTestCases</code></td><td>x86_64</td><td class="num">16</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="85782">1 min 25 s</td></tr>
+<tr><td><code>CtsSecurityTestCases</code></td><td>x86</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="47881">47 s</td></tr>
+<tr><td><code>CtsSecurityTestCases</code></td><td>x86_64</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="36007">36 s</td></tr>
+<tr><td><code>CtsSensorTestCases</code></td><td>x86_64</td><td class="num">11</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="58848">58 s</td></tr>
+<tr><td><code>CtsTelephonyTestCases</code></td><td>x86_64</td><td class="num">0</td><td class="num">0</td><td class="num">12</td><td><span class="bar" data-sort="0"><span class="o" style="flex-grow:1000"></span></span></td><td class="num" data-sort="57884">57 s</td></tr>
+<tr><td><code>CtsViewTestCases</code></td><td>x86_64</td><td class="num">30</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="174126">2 min 54 s</td></tr>
+<tr><td><code>CtsWidgetTestCases</code></td><td>x86_64</td><td class="num">16</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="65013">1 min 5 s</td></tr>
+<tr><td><code>CtsWifiTestCases</code></td><td>x86_64</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td><span class="bar" data-sort="0"><span class="p" style="flex-grow:1000"></span></span></td><td class="num" data-sort="87536">1 min 27 s</td></tr>
+</tbody></table></div></section>
+<section><h2>Failing tests</h2>
+<input class="filter" type="search" placeholder="Filter by test, module, bug or message" data-filter="failures" aria-label="Filter by test, module, bug or message">
+<div class="scroll"><table id="failures"><thead><tr><th>Test</th><th>Triage</th><th>Message</th></tr></thead><tbody>
+<tr id="t-822881b0"><td><span class="test"><code>BluetoothAdapterTest#testHandlePermissionWhenDisabled</code><span class="muted">x86_64 CtsBluetoothTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span> <span class="tag">incomplete</span></td><td><details><summary>Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.''. Check device logcat for details</summary><pre>Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.''. Check device logcat for details
+	at android.bluetooth.cts.BluetoothAdapterTest.testHandlePermissionWhenDisabled(BluetoothAdapterTest.java:1)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-5f1eebdb"><td><span class="test"><code>CarPropertyManagerTest#testApplyConfigAfterRelease</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyConfigAfterRelease(CarPropertyManagerTest.java:1431)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-bd6ff250"><td><span class="test"><code>CarPropertyManagerTest#testApplyValueWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change</summary><pre>java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyValueWithNull(CarPropertyManagerTest.java:1062)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-82edeea5"><td><span class="test"><code>CarPropertyManagerTest#testCreateRangeConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testCreateRangeConcurrently(CarPropertyManagerTest.java:1596)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-ee3e02bd"><td><span class="test"><code>CarPropertyManagerTest#testQueryTimeoutConcurrently</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testQueryTimeoutConcurrently(CarPropertyManagerTest.java:1095)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-a86ff593"><td><span class="test"><code>CarPropertyManagerTest#testRegisterCallbackWithVariableUpdateRate</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="not in the baseline, fails now">New, failing</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testRegisterCallbackWithVariableUpdateRate(CarPropertyManagerTest.java:1725)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-603622ce"><td><span class="test"><code>CarPropertyManagerTest#testReleaseTimeoutTwice</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testReleaseTimeoutTwice(CarPropertyManagerTest.java:1774)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-71f549a8"><td><span class="test"><code>CarPropertyManagerTest#testSetRangeWithNull</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testSetRangeWithNull(CarPropertyManagerTest.java:882)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-bb82063c"><td><span class="test"><code>CarPropertyManagerTest#testUpdateDefaultInvalidArgs</code><span class="muted">x86_64 CtsCarTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change</summary><pre>java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testUpdateDefaultInvalidArgs(CarPropertyManagerTest.java:759)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-4255a27c"><td><span class="test"><code>LocationManagerFineTest#testReleaseOwnerForAllAreas</code><span class="muted">x86_64 CtsLocationFineTestCases</span></span></td><td><span class="tag bad" title="">Unknown</span> <span class="tag change" title="failed in the baseline too">Still failing</span></td><td><details><summary>java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;</summary><pre>java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at android.location.cts.fine.LocationManagerFineTest.testReleaseOwnerForAllAreas(LocationManagerFineTest.java:612)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-f6b61d61"><td><span class="test"><code>AudioFocusTest#testApplyTimeoutConcurrently</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></td><td><span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8869, uid=10137 requires android.permission.MODIFY_AUDIO_ROUTING</summary><pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8869, uid=10137 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioFocusTest.testApplyTimeoutConcurrently(AudioFocusTest.java:491)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-6ae395f1"><td><span class="test"><code>AudioFocusTest#testCheckCallbackInvalidArgs</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></td><td><span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=2476, uid=10157 requires android.permission.MODIFY_AUDIO_ROUTING</summary><pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=2476, uid=10157 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioFocusTest.testCheckCallbackInvalidArgs(AudioFocusTest.java:627)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-cf4bdc4b"><td><span class="test"><code>AudioManagerTest#testApplyCallbackWithNull</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></td><td><span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8476, uid=10189 requires android.permission.MODIFY_AUDIO_ROUTING</summary><pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=8476, uid=10189 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testApplyCallbackWithNull(AudioManagerTest.java:875)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-72fa24ea"><td><span class="test"><code>AudioManagerTest#testCreateRequestTwice</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></td><td><span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=4124, uid=10146 requires android.permission.MODIFY_AUDIO_ROUTING</summary><pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=4124, uid=10146 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testCreateRequestTwice(AudioManagerTest.java:421)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-baf8f1b3"><td><span class="test"><code>AudioManagerTest#testVerifyAreaForAllAreas</code><span class="muted">x86_64 CtsMediaAudioTestCases</span></span></td><td><span class="tag known" title="Waiting for the audio policy update">Known AUD-311</span> <span class="tag change" title="passed in the baseline, fails now">Regression</span></td><td><details><summary>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=6412, uid=10073 requires android.permission.MODIFY_AUDIO_ROUTING</summary><pre>java.lang.SecurityException: Permission Denial: setPreferredDeviceForStrategy from pid=6412, uid=10073 requires android.permission.MODIFY_AUDIO_ROUTING
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3069)
+	at android.media.AudioManager.setPreferredDeviceForStrategy(AudioManager.java:2257)
+	at android.media.audio.cts.AudioManagerTest.testVerifyAreaForAllAreas(AudioManagerTest.java:207)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-8bafed49"><td><span class="test"><code>DecoderTest#testHandleBoundsWhenDisabled</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></td><td><span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></td><td><details><summary>junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB</summary><pre>junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testHandleBoundsWhenDisabled(DecoderTest.java:1189)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-86c1e44d"><td><span class="test"><code>DecoderTest#testRegisterListener</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></td><td><span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></td><td><details><summary>junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB</summary><pre>junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testRegisterListener(DecoderTest.java:2190)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+<tr id="t-fe12d0f2"><td><span class="test"><code>DecoderTest#testUpdateDefaultInvalidArgs</code><span class="muted">x86_64 CtsMediaDecoderTestCases</span></span></td><td><span class="tag warn" title="Vendor firmware fix promised">Expired MED-207</span> <span class="tag change" title="failed in the baseline too">Still failing</span></td><td><details><summary>junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB</summary><pre>junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testUpdateDefaultInvalidArgs(DecoderTest.java:2098)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</pre></details></td></tr>
+</tbody></table></div></section>
+<section><h2>Flaky tests</h2>
+<p class="lead">These failed, then passed on a later attempt. They count as passed.</p>
+<ul class="tests">
+<li><span class="test"><code>WindowTest#testCheckOwnerWhenDisabled</code><span class="muted">x86_64 CtsViewTestCases</span></span> <span class="muted">fail → pass</span></li>
+<li><span class="test"><code>WindowTest#testGetListenerForAllAreas</code><span class="muted">x86_64 CtsViewTestCases</span></span> <span class="muted">fail → pass</span></li>
+<li><span class="test"><code>WindowTest#testUpdateTimeoutTwice</code><span class="muted">x86_64 CtsViewTestCases</span></span> <span class="muted">fail → pass</span></li>
+</ul></section>
+<section><h2>Known-failures list</h2>
+<h3>Past their fix-by date</h3><ul>
+<li>line 8: <code>CtsMediaDecoderTestCases android.media.decoder.cts.DecoderTest#*</code> MED-207, due 2026-11-30</li>
+</ul>
+<h3>Matched nothing in this run (fixed, or no longer run?)</h3><ul>
+<li>line 11: <code>CtsPermissionTestCases android.permission.cts.NoLocationPermissionTest#*</code> PRM-88</li>
+</ul>
+</section>
+<footer>xts-report 0.1.0 · <a href="https://github.com/namdevlondhe/xts-report-analyzer">source</a></footer>
+</main><script>
+// Filter boxes: hide table rows that do not contain the typed text.
+document.querySelectorAll('input[data-filter]').forEach(function (input) {
+  var rows = document.querySelectorAll('#' + input.dataset.filter + ' tbody tr');
+  input.addEventListener('input', function () {
+    var query = input.value.toLowerCase();
+    rows.forEach(function (row) {
+      row.style.display = row.textContent.toLowerCase().indexOf(query) < 0 ? 'none' : '';
+    });
+  });
+});
+
+// Sortable tables: click a header to sort, click again to reverse. Cells may carry a data-sort key.
+document.querySelectorAll('table.sortable').forEach(function (table) {
+  table.querySelectorAll('th').forEach(function (th, column) {
+    var ascending = false;
+    th.addEventListener('click', function () {
+      ascending = !ascending;
+      var body = table.tBodies[0];
+      var rows = Array.prototype.slice.call(body.rows);
+      function key(row) {
+        var cell = row.cells[column];
+        var keyed = cell.querySelector('[data-sort]') || cell;
+        var value = keyed.dataset.sort !== undefined ? keyed.dataset.sort : cell.textContent.trim();
+        var number = parseFloat(value);
+        return isNaN(number) ? value.toLowerCase() : number;
+      }
+      rows.sort(function (a, b) {
+        var x = key(a), y = key(b);
+        return (x > y ? 1 : x < y ? -1 : 0) * (ascending ? 1 : -1);
+      });
+      rows.forEach(function (row) { body.appendChild(row); });
+    });
+  });
+});
+</script></body></html>

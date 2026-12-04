@@ -1,0 +1,11 @@
+# Failures the team has triaged. Format: <module glob> <test glob> [abi=] [bug=] [until=yyyy-mm-dd] [note]
+# The test glob matches package.Class#method. A test glob of * also covers the module not finishing.
+
+# Audio routing needs a privileged permission the CTS shell does not hold on this build.
+CtsMediaAudioTestCases  android.media.audio.cts.Audio*Test#*  bug=AUD-311  until=2027-01-15  Waiting for the audio policy update
+
+# VP9 hardware decoder firmware drops quality on 10-bit streams.
+CtsMediaDecoderTestCases  android.media.decoder.cts.DecoderTest#*  bug=MED-207  until=2026-11-30  Vendor firmware fix promised
+
+# Fixed in AP3A.241205: location access without permission.
+CtsPermissionTestCases  android.permission.cts.NoLocationPermissionTest#*  bug=PRM-88  until=2027-02-01

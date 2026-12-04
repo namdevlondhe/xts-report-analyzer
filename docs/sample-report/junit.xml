@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="CTS 15_r3">
+  <testsuite name="x86_64 CtsAppTestCases" tests="26" failures="0" errors="0" skipped="0" time="140.173">
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testApplyBoundsTwice"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testApplyConfigInvalidArgs"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testCreateCallbackAfterRelease"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testCreateDefaultForAllAreas"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testCreateSessionWithNull"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testGetStateForAllAreas"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testRegisterFocusWithNull"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testRegisterListener"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testRegisterOwnerWhenDisabled"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testRegisterPermissionWithNull"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testReleaseConfigForAllAreas"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testSetValueForAllAreas"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testUnregisterTimeoutConcurrently"/>
+    <testcase classname="android.app.cts.ActivityManagerTest" name="testVerifyRangeWhenDisabled"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testApplyPermissionTwice"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testApplyRequestAfterRelease"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testCheckRange"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testCreateListenerInvalidArgs"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testHandleAreaWithNull"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testHandleFlagsWithNull"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testRegisterListenerAfterRelease"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testReleaseBoundsForAllAreas"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testSetCallbackAfterRelease"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testSetListenerAfterRelease"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testUnregisterFlagsInvalidArgs"/>
+    <testcase classname="android.app.cts.NotificationManagerTest" name="testUnregisterRangeInvalidArgs"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsBluetoothTestCases" tests="12" failures="1" errors="1" skipped="0" time="66.725">
+    <testcase classname="CtsBluetoothTestCases" name="module run">
+      <error message="Instrumentation run failed due to 'Process crashed.'"/>
+    </testcase>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testApplyFocusAfterRelease"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testGetBoundsForAllAreas"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testHandleBoundsInvalidArgs"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testHandlePermissionWhenDisabled">
+      <failure message="Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.''. Check device logcat for details">Test failed to run to completion. Reason: 'Instrumentation run failed due to 'Process crashed.''. Check device logcat for details
+	at android.bluetooth.cts.BluetoothAdapterTest.testHandlePermissionWhenDisabled(BluetoothAdapterTest.java:1)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testQueryConfigTwice"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testQueryTimeoutAfterRelease"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testRegisterDefaultConcurrently"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testReleaseListenerInvalidArgs"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testSetAreaWithNull"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testSetDefault"/>
+    <testcase classname="android.bluetooth.cts.BluetoothAdapterTest" name="testUpdateDefaultWhenDisabled"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsCameraTestCases" tests="10" failures="0" errors="0" skipped="8" time="60.212">
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testCheckOwnerWithNull">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testCheckStateAfterRelease">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testCreateAreaConcurrently"/>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testGetDefaultInvalidArgs">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testQueryBoundsForAllAreas">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testQueryRequestWhenDisabled">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testReleaseConfigTwice">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testReleaseRequestWithNull">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testUnregisterValueWithNull">
+      <skipped message="Assumption failure"/>
+    </testcase>
+    <testcase classname="android.hardware.camera2.cts.CameraManagerTest" name="testVerifyRangeConcurrently"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsCarBuiltinApiTestCases" tests="9" failures="0" errors="0" skipped="0" time="53.881">
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testApplyDefaultTwice"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testCreateBoundsForAllAreas"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testCreateFlagsForAllAreas"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testHandleRangeInvalidArgs"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testRegisterCallbackInvalidArgs"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testRegisterPermissionAfterRelease"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testUnregisterTimeoutWithNull"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testUpdateTimeoutInvalidArgs"/>
+    <testcase classname="android.car.cts.builtin.os.UserManagerHelperTest" name="testVerifyRequest"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsCarTestCases" tests="56" failures="8" errors="0" skipped="0" time="291.177">
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testGetRange"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testHandleDefaultConcurrently"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testSetBoundsWhenDisabled"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testSetListenerWhenDisabled"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testUnregisterCallbackInvalidArgs"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testUnregisterValueConcurrently"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testUpdatePermissionWhenDisabled"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testUpdateValueWhenDisabled"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testUpdateValueWithNull"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testVerifyOwner"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testVerifyPermissionWhenDisabled"/>
+    <testcase classname="android.car.cts.CarAudioManagerTest" name="testVerifySession"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testGetOwnerInvalidArgs"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testQueryFocus"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testQueryOwnerInvalidArgs"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testUnregisterFocusWithNull"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testVerifyOwnerForAllAreas"/>
+    <testcase classname="android.car.cts.CarInfoManagerTest" name="testVerifyRequestInvalidArgs"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testApplyFlagsForAllAreas"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testApplyStateInvalidArgs"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testCheckConfigConcurrently"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testCreateTimeoutConcurrently"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testGetFlagsConcurrently"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testHandleListenerWithNull"/>
+    <testcase classname="android.car.cts.CarPackageManagerTest" name="testReleaseRangeAfterRelease"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testApplyConfigAfterRelease">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11400405 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyConfigAfterRelease(CarPropertyManagerTest.java:1431)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testApplyValueWithNull">
+      <failure message="java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change">java.lang.AssertionError: Timed out after 3000 ms waiting for property 0x15400500 (area 0x31) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testApplyValueWithNull(CarPropertyManagerTest.java:1062)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testCreateBoundsTwice"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testCreateOwnerWithNull"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testCreateRangeConcurrently">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testCreateRangeConcurrently(CarPropertyManagerTest.java:1596)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testGetCallbackAfterRelease"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testGetConfig"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testGetPermissionTwice"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testGetStateWhenDisabled"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testHandleCallback"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testHandleRangeTwice"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testQueryTimeoutConcurrently">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testQueryTimeoutConcurrently(CarPropertyManagerTest.java:1095)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testRegisterCallbackWithVariableUpdateRate">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testRegisterCallbackWithVariableUpdateRate(CarPropertyManagerTest.java:1725)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testReleaseDefaultWithNull"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testReleaseTimeoutInvalidArgs"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testReleaseTimeoutTwice">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x11600503 (area 0x4) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testReleaseTimeoutTwice(CarPropertyManagerTest.java:1774)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testSetDefaultInvalidArgs"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testSetRangeWithNull">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15400500 (area 0x117) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testSetRangeWithNull(CarPropertyManagerTest.java:882)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testUnregisterRequestAfterRelease"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testUnregisterValueConcurrently"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testUpdateDefaultInvalidArgs">
+      <failure message="java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change">java.lang.AssertionError: Timed out after 1500 ms waiting for property 0x15200509 (area 0x1) to change
+	at android.car.cts.utils.PropertyEventCollector.awaitChange(PropertyEventCollector.java:118)
+	at android.car.cts.CarPropertyManagerTest.testUpdateDefaultInvalidArgs(CarPropertyManagerTest.java:759)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testVerifyListener"/>
+    <testcase classname="android.car.cts.CarPropertyManagerTest" name="testVerifySession"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testQueryFocusConcurrently"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testRegisterArea"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testRegisterOwnerAfterRelease"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testReleaseAreaWithNull"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testUnregisterRequestAfterRelease"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testUpdateConfig"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testUpdateOwnerWhenDisabled"/>
+    <testcase classname="android.car.cts.CarUxRestrictionsManagerTest" name="testVerifyValueConcurrently"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsDisplayTestCases" tests="13" failures="0" errors="0" skipped="0" time="77.498">
+    <testcase classname="android.display.cts.DisplayTest" name="testApplyValueAfterRelease"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testCheckFlagsTwice"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testCheckListenerConcurrently"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testCreateCallbackWhenDisabled"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testCreateListenerAfterRelease"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testGetCallbackWhenDisabled"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testGetRangeConcurrently"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testHandleBoundsConcurrently"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testHandleTimeoutForAllAreas"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testQueryOwnerAfterRelease"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testRegisterOwnerForAllAreas"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testReleaseFocusWhenDisabled"/>
+    <testcase classname="android.display.cts.DisplayTest" name="testSetBoundsConcurrently"/>
+  </testsuite>
+  <testsuite name="x86 CtsGraphicsTestCases" tests="33" failures="0" errors="0" skipped="0" time="171.445">
+    <testcase classname="android.graphics.cts.BitmapTest" name="testApplyTimeoutWithNull"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCheckSessionTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCreateFocus"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCreateValueTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testHandleAreaInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testQueryRangeConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testQuerySessionInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterCallbackAfterRelease"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterFocusInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterListenerConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testReleaseBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testReleaseOwnerConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testSetConfig"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testUpdatePermissionTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyConfigAfterRelease"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyRequestConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyStateConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyStateWithNull"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testApplyBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testApplyValueWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCheckCallbackConcurrently"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCheckOwnerForAllAreas"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCreateBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testGetOwnerInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testHandleRangeWithNull"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryAreaWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryFocusTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryPermissionAfterRelease"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testRegisterSessionTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testSetPermissionWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testUnregisterPermissionConcurrently"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testUpdateStateTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testVerifyBoundsForAllAreas"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsGraphicsTestCases" tests="33" failures="0" errors="0" skipped="0" time="175.052">
+    <testcase classname="android.graphics.cts.BitmapTest" name="testApplyTimeoutWithNull"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCheckSessionTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCreateFocus"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testCreateValueTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testHandleAreaInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testQueryRangeConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testQuerySessionInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterCallbackAfterRelease"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterFocusInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testRegisterListenerConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testReleaseBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testReleaseOwnerConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testSetConfig"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testUpdatePermissionTwice"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyConfigAfterRelease"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyRequestConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyStateConcurrently"/>
+    <testcase classname="android.graphics.cts.BitmapTest" name="testVerifyStateWithNull"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testApplyBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testApplyValueWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCheckCallbackConcurrently"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCheckOwnerForAllAreas"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testCreateBoundsInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testGetOwnerInvalidArgs"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testHandleRangeWithNull"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryAreaWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryFocusTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testQueryPermissionAfterRelease"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testRegisterSessionTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testSetPermissionWhenDisabled"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testUnregisterPermissionConcurrently"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testUpdateStateTwice"/>
+    <testcase classname="android.graphics.cts.CanvasTest" name="testVerifyBoundsForAllAreas"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsInputMethodTestCases" tests="11" failures="0" errors="0" skipped="0" time="49.281">
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testApplyFlagsAfterRelease"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testCheckListenerConcurrently"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testCheckTimeoutForAllAreas"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testCreateRequestAfterRelease"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testGetAreaWithNull"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testGetSessionInvalidArgs"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testRegisterValueInvalidArgs"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testUnregisterRangeConcurrently"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testUpdateSessionAfterRelease"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testVerifyRangeForAllAreas"/>
+    <testcase classname="android.view.inputmethod.cts.InputMethodManagerTest" name="testVerifyRequestConcurrently"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsLocationFineTestCases" tests="12" failures="1" errors="0" skipped="0" time="101.414">
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testApplyDefault"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testHandleSessionWhenDisabled"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testHandleTimeoutWithNull"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testQueryFlagsConcurrently"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testRegisterConfigForAllAreas"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testRegisterTimeout"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testReleaseAreaConcurrently"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testReleaseOwnerForAllAreas">
+      <failure message="java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;">java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at android.location.cts.fine.LocationManagerFineTest.testReleaseOwnerForAllAreas(LocationManagerFineTest.java:612)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testReleaseRequestConcurrently"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testSetDefaultInvalidArgs"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testUnregisterFlagsInvalidArgs"/>
+    <testcase classname="android.location.cts.fine.LocationManagerFineTest" name="testVerifyCallbackWhenDisabled"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsMediaAudioTestCases" tests="39" failures="0" errors="0" skipped="5" time="190.928">
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testApplyTimeoutConcurrently">
+      <skipped message="known failure AUD-311"/>
+    </testcase>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testCheckCallbackInvalidArgs">
+      <skipped message="known failure AUD-311"/>
+    </testcase>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testCreateListenerAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testGetStateWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testQueryFlagsWhenDisabled"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testSetConfigTwice"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testSetRequestInvalidArgs"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testUpdateBoundsWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioFocusTest" name="testUpdateDefaultAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testApplyCallbackWithNull">
+      <skipped message="known failure AUD-311"/>
+    </testcase>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testApplyOwnerInvalidArgs"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testCheckStateWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testCreateRequestTwice">
+      <skipped message="known failure AUD-311"/>
+    </testcase>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testCreateTimeoutForAllAreas"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testGetPermissionWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testHandleCallbackWhenDisabled"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testHandleConfigForAllAreas"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testHandleDefaultConcurrently"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testQueryListener"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testRegisterCallbackTwice"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testReleaseStateAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testReleaseValue"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testSetOwnerAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testVerifyAreaForAllAreas">
+      <skipped message="known failure AUD-311"/>
+    </testcase>
+    <testcase classname="android.media.audio.cts.AudioManagerTest" name="testVerifyFocusForAllAreas"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testCheckFlags"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testCreateListenerConcurrently"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testGetDefaultWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testGetFlagsWhenDisabled"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testGetPermissionForAllAreas"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testGetRequestAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testQueryCallbackAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testRegisterBoundsTwice"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testUnregisterBoundsAfterRelease"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testUnregisterConfigWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testUnregisterPermissionWithNull"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testUpdateFocusInvalidArgs"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testVerifyRequestConcurrently"/>
+    <testcase classname="android.media.audio.cts.AudioTrackTest" name="testVerifyTimeoutInvalidArgs"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsMediaDecoderTestCases" tests="18" failures="3" errors="0" skipped="0" time="134.858">
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testApplyAreaForAllAreas"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testApplyAreaWhenDisabled"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testApplyTimeoutConcurrently"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testCheckCallbackForAllAreas"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testCreateValueInvalidArgs"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testGetCallbackConcurrently"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testHandleBoundsWhenDisabled">
+      <failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB">junit.framework.AssertionFailedError: decoder output mismatch at frame 76: PSNR 21.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testHandleBoundsWhenDisabled(DecoderTest.java:1189)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testHandleStateForAllAreas"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testHandleTimeoutTwice"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testHandleValue"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testRegisterListener">
+      <failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB">junit.framework.AssertionFailedError: decoder output mismatch at frame 25: PSNR 19.3 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testRegisterListener(DecoderTest.java:2190)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testReleaseFocusWithNull"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testReleaseSessionConcurrently"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testUnregisterBoundsForAllAreas"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testUnregisterValueConcurrently"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testUpdateDefaultInvalidArgs">
+      <failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB">junit.framework.AssertionFailedError: decoder output mismatch at frame 26: PSNR 18.5 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testUpdateDefaultInvalidArgs(DecoderTest.java:2098)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</failure>
+    </testcase>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testUpdateRangeTwice"/>
+    <testcase classname="android.media.decoder.cts.DecoderTest" name="testVerifyRequestInvalidArgs"/>
+  </testsuite>
+  <testsuite name="x86 CtsOsTestCases" tests="15" failures="0" errors="0" skipped="0" time="59.005">
+    <testcase classname="android.os.cts.BuildTest" name="testCreateFlagsTwice"/>
+    <testcase classname="android.os.cts.BuildTest" name="testGetRequestConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQueryRangeConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQueryRangeWithNull"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQuerySessionConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQuerySessionWhenDisabled"/>
+    <testcase classname="android.os.cts.BuildTest" name="testUnregisterBoundsWithNull"/>
+    <testcase classname="android.os.cts.BuildTest" name="testUnregisterRangeConcurrently"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testCheckFocus"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testCreateStateInvalidArgs"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testGetDefaultTwice"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testQueryBoundsConcurrently"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testReleaseFocus"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testSetListener"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testUpdateDefault"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsOsTestCases" tests="15" failures="0" errors="0" skipped="0" time="77.095">
+    <testcase classname="android.os.cts.BuildTest" name="testCreateFlagsTwice"/>
+    <testcase classname="android.os.cts.BuildTest" name="testGetRequestConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQueryRangeConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQueryRangeWithNull"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQuerySessionConcurrently"/>
+    <testcase classname="android.os.cts.BuildTest" name="testQuerySessionWhenDisabled"/>
+    <testcase classname="android.os.cts.BuildTest" name="testUnregisterBoundsWithNull"/>
+    <testcase classname="android.os.cts.BuildTest" name="testUnregisterRangeConcurrently"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testCheckFocus"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testCreateStateInvalidArgs"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testGetDefaultTwice"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testQueryBoundsConcurrently"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testReleaseFocus"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testSetListener"/>
+    <testcase classname="android.os.cts.PowerManagerTest" name="testUpdateDefault"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsPermissionTestCases" tests="16" failures="0" errors="0" skipped="0" time="85.782">
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testApplyFlagsForAllAreas"/>
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testGetListenerAfterRelease"/>
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testQueryValue"/>
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testRegisterDefaultInvalidArgs"/>
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testUnregisterCallbackWhenDisabled"/>
+    <testcase classname="android.permission.cts.NoLocationPermissionTest" name="testVerifyFocusConcurrently"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testApplyBoundsAfterRelease"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testCheckConfigTwice"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testGetDefaultWithNull"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testRegisterConfig"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testRegisterSessionInvalidArgs"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testReleaseCallbackConcurrently"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testReleaseDefaultConcurrently"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testUnregisterConfigAfterRelease"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testUpdateStateWithNull"/>
+    <testcase classname="android.permission.cts.PermissionControllerTest" name="testVerifyBoundsTwice"/>
+  </testsuite>
+  <testsuite name="x86 CtsSecurityTestCases" tests="9" failures="0" errors="0" skipped="0" time="47.881">
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testApplyConfigForAllAreas"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testApplyPermission"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testCheckCallbackWithNull"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testGetFocusWhenDisabled"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testGetSessionForAllAreas"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testQueryRequestWhenDisabled"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testRegisterAreaConcurrently"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testUnregisterSession"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testVerifyRequestAfterRelease"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsSecurityTestCases" tests="9" failures="0" errors="0" skipped="0" time="36.007">
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testApplyConfigForAllAreas"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testApplyPermission"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testCheckCallbackWithNull"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testGetFocusWhenDisabled"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testGetSessionForAllAreas"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testQueryRequestWhenDisabled"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testRegisterAreaConcurrently"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testUnregisterSession"/>
+    <testcase classname="android.security.cts.KernelSettingsTest" name="testVerifyRequestAfterRelease"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsSensorTestCases" tests="11" failures="0" errors="0" skipped="0" time="58.848">
+    <testcase classname="android.hardware.cts.SensorTest" name="testApplyValueAfterRelease"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testCheckSession"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testCreateRange"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testHandleRangeTwice"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testHandleValueConcurrently"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testQueryBoundsForAllAreas"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testReleaseFocusTwice"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testSetValueConcurrently"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testUnregisterSessionTwice"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testUpdateRequestWhenDisabled"/>
+    <testcase classname="android.hardware.cts.SensorTest" name="testUpdateStateAfterRelease"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsTelephonyTestCases" tests="12" failures="0" errors="0" skipped="12" time="57.884">
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testApplyConfigInvalidArgs">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testApplyOwnerInvalidArgs">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testApplySessionAfterRelease">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testApplyValueConcurrently">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testCreateStateForAllAreas">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testHandleFocusForAllAreas">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testQueryCallbackConcurrently">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testRegisterConfig">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testRegisterConfigConcurrently">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testUpdateListenerConcurrently">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testUpdateRangeConcurrently">
+      <skipped message="Ignored"/>
+    </testcase>
+    <testcase classname="android.telephony.cts.TelephonyManagerTest" name="testVerifyDefaultInvalidArgs">
+      <skipped message="Ignored"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="x86_64 CtsViewTestCases" tests="30" failures="0" errors="0" skipped="0" time="174.126">
+    <testcase classname="android.view.cts.ViewTest" name="testCheckValueWithNull"/>
+    <testcase classname="android.view.cts.ViewTest" name="testCreateConfigInvalidArgs"/>
+    <testcase classname="android.view.cts.ViewTest" name="testGetPermissionTwice"/>
+    <testcase classname="android.view.cts.ViewTest" name="testGetSessionWithNull"/>
+    <testcase classname="android.view.cts.ViewTest" name="testGetStateConcurrently"/>
+    <testcase classname="android.view.cts.ViewTest" name="testHandleListenerForAllAreas"/>
+    <testcase classname="android.view.cts.ViewTest" name="testHandleRequestConcurrently"/>
+    <testcase classname="android.view.cts.ViewTest" name="testQueryRequestAfterRelease"/>
+    <testcase classname="android.view.cts.ViewTest" name="testQueryRequestForAllAreas"/>
+    <testcase classname="android.view.cts.ViewTest" name="testRegisterAreaWhenDisabled"/>
+    <testcase classname="android.view.cts.ViewTest" name="testRegisterOwnerWhenDisabled"/>
+    <testcase classname="android.view.cts.ViewTest" name="testRegisterOwnerWithNull"/>
+    <testcase classname="android.view.cts.ViewTest" name="testSetBounds"/>
+    <testcase classname="android.view.cts.ViewTest" name="testSetCallbackForAllAreas"/>
+    <testcase classname="android.view.cts.ViewTest" name="testSetFlagsForAllAreas"/>
+    <testcase classname="android.view.cts.ViewTest" name="testSetStateInvalidArgs"/>
+    <testcase classname="android.view.cts.ViewTest" name="testUnregisterValue"/>
+    <testcase classname="android.view.cts.ViewTest" name="testUpdateBoundsWhenDisabled"/>
+    <testcase classname="android.view.cts.ViewTest" name="testUpdateStateWhenDisabled"/>
+    <testcase classname="android.view.cts.ViewTest" name="testVerifyCallbackTwice"/>
+    <testcase classname="android.view.cts.WindowTest" name="testCheckFocusForAllAreas"/>
+    <testcase classname="android.view.cts.WindowTest" name="testCheckOwnerWhenDisabled"/>
+    <testcase classname="android.view.cts.WindowTest" name="testGetFlagsConcurrently"/>
+    <testcase classname="android.view.cts.WindowTest" name="testGetListenerForAllAreas"/>
+    <testcase classname="android.view.cts.WindowTest" name="testHandlePermissionWhenDisabled"/>
+    <testcase classname="android.view.cts.WindowTest" name="testQueryDefaultInvalidArgs"/>
+    <testcase classname="android.view.cts.WindowTest" name="testRegisterTimeoutWhenDisabled"/>
+    <testcase classname="android.view.cts.WindowTest" name="testSetRequestWhenDisabled"/>
+    <testcase classname="android.view.cts.WindowTest" name="testUpdateFlagsWhenDisabled"/>
+    <testcase classname="android.view.cts.WindowTest" name="testUpdateTimeoutTwice"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsWidgetTestCases" tests="16" failures="0" errors="0" skipped="0" time="65.013">
+    <testcase classname="android.widget.cts.TextViewTest" name="testApplyStateWhenDisabled"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testApplyValueWithNull"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testCreateOwner"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testGetOwnerWhenDisabled"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testQueryCallbackInvalidArgs"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testQueryCallbackTwice"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testRegisterBoundsAfterRelease"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testRegisterCallbackConcurrently"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testRegisterConfigInvalidArgs"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testSetBoundsConcurrently"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testUnregisterBoundsTwice"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testUpdateCallbackConcurrently"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testUpdateFocusWithNull"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testUpdateState"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testUpdateTimeout"/>
+    <testcase classname="android.widget.cts.TextViewTest" name="testVerifyOwnerForAllAreas"/>
+  </testsuite>
+  <testsuite name="x86_64 CtsWifiTestCases" tests="12" failures="0" errors="0" skipped="0" time="87.536">
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testCheckDefaultForAllAreas"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testCreateCallbackConcurrently"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testCreateOwnerInvalidArgs"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testGetTimeoutConcurrently"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testGetTimeoutWithNull"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testHandleOwnerAfterRelease"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testRegisterDefaultConcurrently"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testRegisterListenerWithNull"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testSetDefaultWhenDisabled"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testSetOwnerWhenDisabled"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testUnregisterListenerWithNull"/>
+    <testcase classname="android.net.wifi.cts.WifiManagerTest" name="testUpdateBoundsForAllAreas"/>
+  </testsuite>
+</testsuites>

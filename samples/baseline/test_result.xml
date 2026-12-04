@@ -1,0 +1,723 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no' ?><?xml-stylesheet type="text/xsl" href="compatibility_result.xsl"?>
+<Result start="1795161600000" end="1795163854344" start_display="1795161600000" end_display="1795163854344" command_line_args="cts -m CtsAppTestCases ... (19 modules)" devices="IVIREF0001" host_name="lab-runner-07" os_name="Linux" os_version="6.8.0" os_arch="amd64" java_vendor="Eclipse Adoptium" java_version="17.0.13" suite_name="CTS" suite_variant="CTS" suite_version="15_r3" suite_plan="cts" suite_build_number="12650638" report_version="5.0">
+  <Build build_abis="x86_64,x86" build_abis_32="x86" build_abis_64="x86_64" build_board="ivi_ref" build_brand="example" build_device="ivi_ref" build_fingerprint="example/ivi_ref_x86_64/ivi_ref:15/AP3A.241105.008/1201:userdebug/test-keys" build_id="AP3A.241105.008" build_manufacturer="Example" build_model="IVI Reference x86_64" build_product="ivi_ref_x86_64" build_tags="test-keys" build_type="userdebug" build_version_base_os="" build_version_incremental="1201" build_version_release="15" build_version_sdk="35" build_version_security_patch="2026-11-05" />
+  <Summary pass="402" failed="6" modules_done="22" modules_total="22" />
+  <Module name="CtsAppTestCases" abi="x86_64" runtime="136168" done="true" pass="26" total_tests="26">
+    <TestCase name="android.app.cts.ActivityManagerTest">
+      <Test result="pass" name="testRegisterPermissionWithNull" />
+      <Test result="pass" name="testApplyConfigInvalidArgs" />
+      <Test result="pass" name="testCreateDefaultForAllAreas" />
+      <Test result="pass" name="testCreateCallbackAfterRelease" />
+      <Test result="pass" name="testGetStateForAllAreas" />
+      <Test result="pass" name="testReleaseConfigForAllAreas" />
+      <Test result="pass" name="testRegisterListener" />
+      <Test result="pass" name="testSetValueForAllAreas" />
+      <Test result="pass" name="testApplyBoundsTwice" />
+      <Test result="pass" name="testRegisterFocusWithNull" />
+      <Test result="pass" name="testCreateSessionWithNull" />
+      <Test result="pass" name="testRegisterOwnerWhenDisabled" />
+      <Test result="pass" name="testUnregisterTimeoutConcurrently" />
+      <Test result="pass" name="testVerifyRangeWhenDisabled" />
+    </TestCase>
+    <TestCase name="android.app.cts.NotificationManagerTest">
+      <Test result="pass" name="testCheckRange" />
+      <Test result="pass" name="testSetCallbackAfterRelease" />
+      <Test result="pass" name="testReleaseBoundsForAllAreas" />
+      <Test result="pass" name="testSetListenerAfterRelease" />
+      <Test result="pass" name="testHandleAreaWithNull" />
+      <Test result="pass" name="testHandleFlagsWithNull" />
+      <Test result="pass" name="testUnregisterFlagsInvalidArgs" />
+      <Test result="pass" name="testApplyPermissionTwice" />
+      <Test result="pass" name="testUnregisterRangeInvalidArgs" />
+      <Test result="pass" name="testCreateListenerInvalidArgs" />
+      <Test result="pass" name="testRegisterListenerAfterRelease" />
+      <Test result="pass" name="testApplyRequestAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsBluetoothTestCases" abi="x86_64" runtime="132445" done="true" pass="24" total_tests="24">
+    <TestCase name="android.bluetooth.cts.BluetoothAdapterTest">
+      <Test result="pass" name="testHandleBoundsInvalidArgs" />
+      <Test result="pass" name="testGetBoundsForAllAreas" />
+      <Test result="pass" name="testSetAreaWithNull" />
+      <Test result="pass" name="testRegisterDefaultConcurrently" />
+      <Test result="pass" name="testUpdateDefaultWhenDisabled" />
+      <Test result="pass" name="testApplyFocusAfterRelease" />
+      <Test result="pass" name="testSetDefault" />
+      <Test result="pass" name="testQueryTimeoutAfterRelease" />
+      <Test result="pass" name="testReleaseListenerInvalidArgs" />
+      <Test result="pass" name="testQueryConfigTwice" />
+      <Test result="pass" name="testHandlePermissionWhenDisabled" />
+      <Test result="pass" name="testCheckDefaultWithNull" />
+      <Test result="pass" name="testApplyAreaTwice" />
+      <Test result="pass" name="testReleaseBounds" />
+      <Test result="pass" name="testUnregisterTimeoutConcurrently" />
+      <Test result="pass" name="testReleaseCallbackAfterRelease" />
+    </TestCase>
+    <TestCase name="android.bluetooth.cts.BluetoothA2dpSinkTest">
+      <Test result="pass" name="testApplyPermissionInvalidArgs" />
+      <Test result="pass" name="testUpdateListenerForAllAreas" />
+      <Test result="pass" name="testCheckRequestWithNull" />
+      <Test result="pass" name="testUpdateBoundsConcurrently" />
+      <Test result="pass" name="testUnregisterDefaultWhenDisabled" />
+      <Test result="pass" name="testQueryPermissionWhenDisabled" />
+      <Test result="pass" name="testUpdateFlagsTwice" />
+      <Test result="pass" name="testUnregisterFocusWithNull" />
+    </TestCase>
+  </Module>
+  <Module name="CtsCameraTestCases" abi="x86_64" runtime="75179" done="true" pass="2" total_tests="10">
+    <TestCase name="android.hardware.camera2.cts.CameraManagerTest">
+      <Test result="ASSUMPTION_FAILURE" name="testCheckStateAfterRelease">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testCheckStateAfterRelease(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="pass" name="testVerifyRangeConcurrently" />
+      <Test result="ASSUMPTION_FAILURE" name="testCheckOwnerWithNull">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testCheckOwnerWithNull(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="ASSUMPTION_FAILURE" name="testReleaseRequestWithNull">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testReleaseRequestWithNull(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="ASSUMPTION_FAILURE" name="testQueryRequestWhenDisabled">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testQueryRequestWhenDisabled(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="ASSUMPTION_FAILURE" name="testQueryBoundsForAllAreas">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testQueryBoundsForAllAreas(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="ASSUMPTION_FAILURE" name="testReleaseConfigTwice">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testReleaseConfigTwice(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="pass" name="testCreateAreaConcurrently" />
+      <Test result="ASSUMPTION_FAILURE" name="testGetDefaultInvalidArgs">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testGetDefaultInvalidArgs(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="ASSUMPTION_FAILURE" name="testUnregisterValueWithNull">
+        <Failure message="org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL">
+          <StackTrace>org.junit.AssumptionViolatedException: Device has no camera with FEATURE_CAMERA_EXTERNAL
+	at android.hardware.camera2.cts.CameraManagerTest.testUnregisterValueWithNull(CameraManagerTest.java:77)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="CtsCarBuiltinApiTestCases" abi="x86_64" runtime="54719" done="true" pass="9" total_tests="9">
+    <TestCase name="android.car.cts.builtin.os.UserManagerHelperTest">
+      <Test result="pass" name="testRegisterPermissionAfterRelease" />
+      <Test result="pass" name="testCreateFlagsForAllAreas" />
+      <Test result="pass" name="testHandleRangeInvalidArgs" />
+      <Test result="pass" name="testApplyDefaultTwice" />
+      <Test result="pass" name="testUpdateTimeoutInvalidArgs" />
+      <Test result="pass" name="testVerifyRequest" />
+      <Test result="pass" name="testCreateBoundsForAllAreas" />
+      <Test result="pass" name="testUnregisterTimeoutWithNull" />
+      <Test result="pass" name="testRegisterCallbackInvalidArgs" />
+    </TestCase>
+  </Module>
+  <Module name="CtsCarTestCases" abi="x86_64" runtime="260214" done="true" pass="55" total_tests="55">
+    <TestCase name="android.car.cts.CarPropertyManagerTest">
+      <Test result="pass" name="testGetCallbackAfterRelease" />
+      <Test result="pass" name="testGetStateWhenDisabled" />
+      <Test result="pass" name="testUnregisterValueConcurrently" />
+      <Test result="pass" name="testUpdateDefaultInvalidArgs" />
+      <Test result="pass" name="testQueryTimeoutConcurrently" />
+      <Test result="pass" name="testApplyValueWithNull" />
+      <Test result="pass" name="testApplyConfigAfterRelease" />
+      <Test result="pass" name="testSetRangeWithNull" />
+      <Test result="pass" name="testCreateRangeConcurrently" />
+      <Test result="pass" name="testReleaseTimeoutTwice" />
+      <Test result="pass" name="testHandleCallback" />
+      <Test result="pass" name="testGetPermissionTwice" />
+      <Test result="pass" name="testUnregisterRequestAfterRelease" />
+      <Test result="pass" name="testGetConfig" />
+      <Test result="pass" name="testHandleRangeTwice" />
+      <Test result="pass" name="testReleaseDefaultWithNull" />
+      <Test result="pass" name="testReleaseTimeoutInvalidArgs" />
+      <Test result="pass" name="testVerifyListener" />
+      <Test result="pass" name="testSetDefaultInvalidArgs" />
+      <Test result="pass" name="testCreateBoundsTwice" />
+      <Test result="pass" name="testCreateOwnerWithNull" />
+      <Test result="pass" name="testVerifySession" />
+    </TestCase>
+    <TestCase name="android.car.cts.CarAudioManagerTest">
+      <Test result="pass" name="testUpdateValueWithNull" />
+      <Test result="pass" name="testGetRange" />
+      <Test result="pass" name="testSetBoundsWhenDisabled" />
+      <Test result="pass" name="testUpdateValueWhenDisabled" />
+      <Test result="pass" name="testVerifySession" />
+      <Test result="pass" name="testUnregisterValueConcurrently" />
+      <Test result="pass" name="testHandleDefaultConcurrently" />
+      <Test result="pass" name="testUnregisterCallbackInvalidArgs" />
+      <Test result="pass" name="testVerifyOwner" />
+      <Test result="pass" name="testVerifyPermissionWhenDisabled" />
+      <Test result="pass" name="testUpdatePermissionWhenDisabled" />
+      <Test result="pass" name="testSetListenerWhenDisabled" />
+    </TestCase>
+    <TestCase name="android.car.cts.CarUxRestrictionsManagerTest">
+      <Test result="pass" name="testUpdateOwnerWhenDisabled" />
+      <Test result="pass" name="testQueryFocusConcurrently" />
+      <Test result="pass" name="testReleaseAreaWithNull" />
+      <Test result="pass" name="testUpdateConfig" />
+      <Test result="pass" name="testRegisterArea" />
+      <Test result="pass" name="testRegisterOwnerAfterRelease" />
+      <Test result="pass" name="testVerifyValueConcurrently" />
+      <Test result="pass" name="testUnregisterRequestAfterRelease" />
+    </TestCase>
+    <TestCase name="android.car.cts.CarPackageManagerTest">
+      <Test result="pass" name="testCreateTimeoutConcurrently" />
+      <Test result="pass" name="testCheckConfigConcurrently" />
+      <Test result="pass" name="testReleaseRangeAfterRelease" />
+      <Test result="pass" name="testApplyFlagsForAllAreas" />
+      <Test result="pass" name="testHandleListenerWithNull" />
+      <Test result="pass" name="testGetFlagsConcurrently" />
+      <Test result="pass" name="testApplyStateInvalidArgs" />
+    </TestCase>
+    <TestCase name="android.car.cts.CarInfoManagerTest">
+      <Test result="pass" name="testGetOwnerInvalidArgs" />
+      <Test result="pass" name="testUnregisterFocusWithNull" />
+      <Test result="pass" name="testQueryOwnerInvalidArgs" />
+      <Test result="pass" name="testVerifyRequestInvalidArgs" />
+      <Test result="pass" name="testVerifyOwnerForAllAreas" />
+      <Test result="pass" name="testQueryFocus" />
+    </TestCase>
+  </Module>
+  <Module name="CtsDisplayTestCases" abi="x86_64" runtime="75010" done="true" pass="13" total_tests="13">
+    <TestCase name="android.display.cts.DisplayTest">
+      <Test result="pass" name="testHandleTimeoutForAllAreas" />
+      <Test result="pass" name="testCheckFlagsTwice" />
+      <Test result="pass" name="testGetCallbackWhenDisabled" />
+      <Test result="pass" name="testHandleBoundsConcurrently" />
+      <Test result="pass" name="testCreateCallbackWhenDisabled" />
+      <Test result="pass" name="testCreateListenerAfterRelease" />
+      <Test result="pass" name="testApplyValueAfterRelease" />
+      <Test result="pass" name="testRegisterOwnerForAllAreas" />
+      <Test result="pass" name="testGetRangeConcurrently" />
+      <Test result="pass" name="testSetBoundsConcurrently" />
+      <Test result="pass" name="testReleaseFocusWhenDisabled" />
+      <Test result="pass" name="testQueryOwnerAfterRelease" />
+      <Test result="pass" name="testCheckListenerConcurrently" />
+    </TestCase>
+  </Module>
+  <Module name="CtsGraphicsTestCases" abi="x86" runtime="153646" done="true" pass="33" total_tests="33">
+    <TestCase name="android.graphics.cts.BitmapTest">
+      <Test result="pass" name="testUpdatePermissionTwice" />
+      <Test result="pass" name="testCheckSessionTwice" />
+      <Test result="pass" name="testReleaseOwnerConcurrently" />
+      <Test result="pass" name="testApplyTimeoutWithNull" />
+      <Test result="pass" name="testRegisterFocusInvalidArgs" />
+      <Test result="pass" name="testSetConfig" />
+      <Test result="pass" name="testVerifyStateWithNull" />
+      <Test result="pass" name="testVerifyRequestConcurrently" />
+      <Test result="pass" name="testCreateValueTwice" />
+      <Test result="pass" name="testQuerySessionInvalidArgs" />
+      <Test result="pass" name="testRegisterCallbackAfterRelease" />
+      <Test result="pass" name="testQueryRangeConcurrently" />
+      <Test result="pass" name="testReleaseBoundsInvalidArgs" />
+      <Test result="pass" name="testRegisterListenerConcurrently" />
+      <Test result="pass" name="testVerifyConfigAfterRelease" />
+      <Test result="pass" name="testVerifyStateConcurrently" />
+      <Test result="pass" name="testHandleAreaInvalidArgs" />
+      <Test result="pass" name="testCreateFocus" />
+    </TestCase>
+    <TestCase name="android.graphics.cts.CanvasTest">
+      <Test result="pass" name="testApplyBoundsInvalidArgs" />
+      <Test result="pass" name="testUpdateStateTwice" />
+      <Test result="pass" name="testApplyValueWhenDisabled" />
+      <Test result="pass" name="testSetPermissionWhenDisabled" />
+      <Test result="pass" name="testVerifyBoundsForAllAreas" />
+      <Test result="pass" name="testCheckCallbackConcurrently" />
+      <Test result="pass" name="testUnregisterPermissionConcurrently" />
+      <Test result="pass" name="testQueryFocusTwice" />
+      <Test result="pass" name="testRegisterSessionTwice" />
+      <Test result="pass" name="testQueryAreaWhenDisabled" />
+      <Test result="pass" name="testCreateBoundsInvalidArgs" />
+      <Test result="pass" name="testGetOwnerInvalidArgs" />
+      <Test result="pass" name="testHandleRangeWithNull" />
+      <Test result="pass" name="testCheckOwnerForAllAreas" />
+      <Test result="pass" name="testQueryPermissionAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsGraphicsTestCases" abi="x86_64" runtime="170835" done="true" pass="33" total_tests="33">
+    <TestCase name="android.graphics.cts.BitmapTest">
+      <Test result="pass" name="testUpdatePermissionTwice" />
+      <Test result="pass" name="testCheckSessionTwice" />
+      <Test result="pass" name="testReleaseOwnerConcurrently" />
+      <Test result="pass" name="testApplyTimeoutWithNull" />
+      <Test result="pass" name="testRegisterFocusInvalidArgs" />
+      <Test result="pass" name="testSetConfig" />
+      <Test result="pass" name="testVerifyStateWithNull" />
+      <Test result="pass" name="testVerifyRequestConcurrently" />
+      <Test result="pass" name="testCreateValueTwice" />
+      <Test result="pass" name="testQuerySessionInvalidArgs" />
+      <Test result="pass" name="testRegisterCallbackAfterRelease" />
+      <Test result="pass" name="testQueryRangeConcurrently" />
+      <Test result="pass" name="testReleaseBoundsInvalidArgs" />
+      <Test result="pass" name="testRegisterListenerConcurrently" />
+      <Test result="pass" name="testVerifyConfigAfterRelease" />
+      <Test result="pass" name="testVerifyStateConcurrently" />
+      <Test result="pass" name="testHandleAreaInvalidArgs" />
+      <Test result="pass" name="testCreateFocus" />
+    </TestCase>
+    <TestCase name="android.graphics.cts.CanvasTest">
+      <Test result="pass" name="testApplyBoundsInvalidArgs" />
+      <Test result="pass" name="testUpdateStateTwice" />
+      <Test result="pass" name="testApplyValueWhenDisabled" />
+      <Test result="pass" name="testSetPermissionWhenDisabled" />
+      <Test result="pass" name="testVerifyBoundsForAllAreas" />
+      <Test result="pass" name="testCheckCallbackConcurrently" />
+      <Test result="pass" name="testUnregisterPermissionConcurrently" />
+      <Test result="pass" name="testQueryFocusTwice" />
+      <Test result="pass" name="testRegisterSessionTwice" />
+      <Test result="pass" name="testQueryAreaWhenDisabled" />
+      <Test result="pass" name="testCreateBoundsInvalidArgs" />
+      <Test result="pass" name="testGetOwnerInvalidArgs" />
+      <Test result="pass" name="testHandleRangeWithNull" />
+      <Test result="pass" name="testCheckOwnerForAllAreas" />
+      <Test result="pass" name="testQueryPermissionAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsInputMethodTestCases" abi="x86_64" runtime="54509" done="true" pass="11" total_tests="11">
+    <TestCase name="android.view.inputmethod.cts.InputMethodManagerTest">
+      <Test result="pass" name="testCheckTimeoutForAllAreas" />
+      <Test result="pass" name="testCheckListenerConcurrently" />
+      <Test result="pass" name="testRegisterValueInvalidArgs" />
+      <Test result="pass" name="testVerifyRequestConcurrently" />
+      <Test result="pass" name="testGetAreaWithNull" />
+      <Test result="pass" name="testCreateRequestAfterRelease" />
+      <Test result="pass" name="testGetSessionInvalidArgs" />
+      <Test result="pass" name="testVerifyRangeForAllAreas" />
+      <Test result="pass" name="testUnregisterRangeConcurrently" />
+      <Test result="pass" name="testApplyFlagsAfterRelease" />
+      <Test result="pass" name="testUpdateSessionAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsLocationFineTestCases" abi="x86_64" runtime="54608" done="true" pass="11" total_tests="12">
+    <TestCase name="android.location.cts.fine.LocationManagerFineTest">
+      <Test result="pass" name="testReleaseRequestConcurrently" />
+      <Test result="pass" name="testApplyDefault" />
+      <Test result="pass" name="testQueryFlagsConcurrently" />
+      <Test result="pass" name="testHandleSessionWhenDisabled" />
+      <Test result="fail" name="testReleaseOwnerForAllAreas">
+        <Failure message="java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;">
+          <StackTrace>java.lang.AssertionError: expected:&lt;gps&gt; but was:&lt;fused&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at android.location.cts.fine.LocationManagerFineTest.testReleaseOwnerForAllAreas(LocationManagerFineTest.java:612)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testReleaseOwnerForAllAreas.zip" />
+        <Logcat file_name="logcat-testReleaseOwnerForAllAreas.txt" />
+      </Test>
+      <Test result="pass" name="testRegisterTimeout" />
+      <Test result="pass" name="testSetDefaultInvalidArgs" />
+      <Test result="pass" name="testUnregisterFlagsInvalidArgs" />
+      <Test result="pass" name="testVerifyCallbackWhenDisabled" />
+      <Test result="pass" name="testRegisterConfigForAllAreas" />
+      <Test result="pass" name="testHandleTimeoutWithNull" />
+      <Test result="pass" name="testReleaseAreaConcurrently" />
+    </TestCase>
+  </Module>
+  <Module name="CtsMediaAudioTestCases" abi="x86_64" runtime="199350" done="true" pass="39" total_tests="39">
+    <TestCase name="android.media.audio.cts.AudioManagerTest">
+      <Test result="pass" name="testRegisterCallbackTwice" />
+      <Test result="pass" name="testVerifyFocusForAllAreas" />
+      <Test result="pass" name="testCreateRequestTwice" />
+      <Test result="pass" name="testApplyCallbackWithNull" />
+      <Test result="pass" name="testVerifyAreaForAllAreas" />
+      <Test result="pass" name="testCheckStateWithNull" />
+      <Test result="pass" name="testHandleDefaultConcurrently" />
+      <Test result="pass" name="testReleaseStateAfterRelease" />
+      <Test result="pass" name="testHandleCallbackWhenDisabled" />
+      <Test result="pass" name="testGetPermissionWithNull" />
+      <Test result="pass" name="testReleaseValue" />
+      <Test result="pass" name="testHandleConfigForAllAreas" />
+      <Test result="pass" name="testQueryListener" />
+      <Test result="pass" name="testSetOwnerAfterRelease" />
+      <Test result="pass" name="testApplyOwnerInvalidArgs" />
+      <Test result="pass" name="testCreateTimeoutForAllAreas" />
+    </TestCase>
+    <TestCase name="android.media.audio.cts.AudioFocusTest">
+      <Test result="pass" name="testCheckCallbackInvalidArgs" />
+      <Test result="pass" name="testApplyTimeoutConcurrently" />
+      <Test result="pass" name="testSetConfigTwice" />
+      <Test result="pass" name="testGetStateWithNull" />
+      <Test result="pass" name="testCreateListenerAfterRelease" />
+      <Test result="pass" name="testUpdateDefaultAfterRelease" />
+      <Test result="pass" name="testQueryFlagsWhenDisabled" />
+      <Test result="pass" name="testUpdateBoundsWithNull" />
+      <Test result="pass" name="testSetRequestInvalidArgs" />
+    </TestCase>
+    <TestCase name="android.media.audio.cts.AudioTrackTest">
+      <Test result="pass" name="testUnregisterPermissionWithNull" />
+      <Test result="pass" name="testGetPermissionForAllAreas" />
+      <Test result="pass" name="testGetDefaultWithNull" />
+      <Test result="pass" name="testUnregisterConfigWithNull" />
+      <Test result="pass" name="testGetFlagsWhenDisabled" />
+      <Test result="pass" name="testRegisterBoundsTwice" />
+      <Test result="pass" name="testCreateListenerConcurrently" />
+      <Test result="pass" name="testCheckFlags" />
+      <Test result="pass" name="testVerifyTimeoutInvalidArgs" />
+      <Test result="pass" name="testUpdateFocusInvalidArgs" />
+      <Test result="pass" name="testQueryCallbackAfterRelease" />
+      <Test result="pass" name="testGetRequestAfterRelease" />
+      <Test result="pass" name="testUnregisterBoundsAfterRelease" />
+      <Test result="pass" name="testVerifyRequestConcurrently" />
+    </TestCase>
+  </Module>
+  <Module name="CtsMediaDecoderTestCases" abi="x86_64" runtime="94994" done="true" pass="15" total_tests="18">
+    <TestCase name="android.media.decoder.cts.DecoderTest">
+      <Test result="fail" name="testRegisterListener">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 41: PSNR 22.7 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 41: PSNR 22.7 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testRegisterListener(DecoderTest.java:1471)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testRegisterListener.zip" />
+        <Logcat file_name="logcat-testRegisterListener.txt" />
+      </Test>
+      <Test result="fail" name="testHandleBoundsWhenDisabled">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 68: PSNR 21.6 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 68: PSNR 21.6 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testHandleBoundsWhenDisabled(DecoderTest.java:567)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testHandleBoundsWhenDisabled.zip" />
+        <Logcat file_name="logcat-testHandleBoundsWhenDisabled.txt" />
+      </Test>
+      <Test result="fail" name="testUpdateDefaultInvalidArgs">
+        <Failure message="junit.framework.AssertionFailedError: decoder output mismatch at frame 59: PSNR 23.9 dB is below 30.0 dB">
+          <StackTrace>junit.framework.AssertionFailedError: decoder output mismatch at frame 59: PSNR 23.9 dB is below 30.0 dB
+	at junit.framework.Assert.fail(Assert.java:50)
+	at android.media.decoder.cts.DecoderTest.compareFrames(DecoderTest.java:3123)
+	at android.media.decoder.cts.DecoderTest.testUpdateDefaultInvalidArgs(DecoderTest.java:949)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testUpdateDefaultInvalidArgs.zip" />
+        <Logcat file_name="logcat-testUpdateDefaultInvalidArgs.txt" />
+      </Test>
+      <Test result="pass" name="testUnregisterBoundsForAllAreas" />
+      <Test result="pass" name="testUnregisterValueConcurrently" />
+      <Test result="pass" name="testHandleTimeoutTwice" />
+      <Test result="pass" name="testReleaseFocusWithNull" />
+      <Test result="pass" name="testCreateValueInvalidArgs" />
+      <Test result="pass" name="testUpdateRangeTwice" />
+      <Test result="pass" name="testReleaseSessionConcurrently" />
+      <Test result="pass" name="testApplyAreaWhenDisabled" />
+      <Test result="pass" name="testHandleStateForAllAreas" />
+      <Test result="pass" name="testHandleValue" />
+      <Test result="pass" name="testGetCallbackConcurrently" />
+      <Test result="pass" name="testApplyTimeoutConcurrently" />
+      <Test result="pass" name="testApplyAreaForAllAreas" />
+      <Test result="pass" name="testCheckCallbackForAllAreas" />
+      <Test result="pass" name="testVerifyRequestInvalidArgs" />
+    </TestCase>
+  </Module>
+  <Module name="CtsOsTestCases" abi="x86" runtime="76805" done="true" pass="15" total_tests="15">
+    <TestCase name="android.os.cts.BuildTest">
+      <Test result="pass" name="testUnregisterBoundsWithNull" />
+      <Test result="pass" name="testCreateFlagsTwice" />
+      <Test result="pass" name="testQuerySessionWhenDisabled" />
+      <Test result="pass" name="testQuerySessionConcurrently" />
+      <Test result="pass" name="testQueryRangeConcurrently" />
+      <Test result="pass" name="testQueryRangeWithNull" />
+      <Test result="pass" name="testUnregisterRangeConcurrently" />
+      <Test result="pass" name="testGetRequestConcurrently" />
+    </TestCase>
+    <TestCase name="android.os.cts.PowerManagerTest">
+      <Test result="pass" name="testCheckFocus" />
+      <Test result="pass" name="testReleaseFocus" />
+      <Test result="pass" name="testSetListener" />
+      <Test result="pass" name="testUpdateDefault" />
+      <Test result="pass" name="testQueryBoundsConcurrently" />
+      <Test result="pass" name="testCreateStateInvalidArgs" />
+      <Test result="pass" name="testGetDefaultTwice" />
+    </TestCase>
+  </Module>
+  <Module name="CtsOsTestCases" abi="x86_64" runtime="62684" done="true" pass="15" total_tests="15">
+    <TestCase name="android.os.cts.BuildTest">
+      <Test result="pass" name="testUnregisterBoundsWithNull" />
+      <Test result="pass" name="testCreateFlagsTwice" />
+      <Test result="pass" name="testQuerySessionWhenDisabled" />
+      <Test result="pass" name="testQuerySessionConcurrently" />
+      <Test result="pass" name="testQueryRangeConcurrently" />
+      <Test result="pass" name="testQueryRangeWithNull" />
+      <Test result="pass" name="testUnregisterRangeConcurrently" />
+      <Test result="pass" name="testGetRequestConcurrently" />
+    </TestCase>
+    <TestCase name="android.os.cts.PowerManagerTest">
+      <Test result="pass" name="testCheckFocus" />
+      <Test result="pass" name="testReleaseFocus" />
+      <Test result="pass" name="testSetListener" />
+      <Test result="pass" name="testUpdateDefault" />
+      <Test result="pass" name="testQueryBoundsConcurrently" />
+      <Test result="pass" name="testCreateStateInvalidArgs" />
+      <Test result="pass" name="testGetDefaultTwice" />
+    </TestCase>
+  </Module>
+  <Module name="CtsPermissionTestCases" abi="x86_64" runtime="81724" done="true" pass="14" total_tests="16">
+    <TestCase name="android.permission.cts.PermissionControllerTest">
+      <Test result="pass" name="testUpdateStateWithNull" />
+      <Test result="pass" name="testReleaseDefaultConcurrently" />
+      <Test result="pass" name="testReleaseCallbackConcurrently" />
+      <Test result="pass" name="testApplyBoundsAfterRelease" />
+      <Test result="pass" name="testVerifyBoundsTwice" />
+      <Test result="pass" name="testGetDefaultWithNull" />
+      <Test result="pass" name="testRegisterSessionInvalidArgs" />
+      <Test result="pass" name="testUnregisterConfigAfterRelease" />
+      <Test result="pass" name="testRegisterConfig" />
+      <Test result="pass" name="testCheckConfigTwice" />
+    </TestCase>
+    <TestCase name="android.permission.cts.NoLocationPermissionTest">
+      <Test result="fail" name="testApplyFlagsForAllAreas">
+        <Failure message="java.lang.AssertionError: Location access granted without ACCESS_FINE_LOCATION">
+          <StackTrace>java.lang.AssertionError: Location access granted without ACCESS_FINE_LOCATION
+	at android.permission.cts.NoLocationPermissionTest.testApplyFlagsForAllAreas(NoLocationPermissionTest.java:233)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testApplyFlagsForAllAreas.zip" />
+        <Logcat file_name="logcat-testApplyFlagsForAllAreas.txt" />
+      </Test>
+      <Test result="fail" name="testRegisterDefaultInvalidArgs">
+        <Failure message="java.lang.AssertionError: Location access granted without ACCESS_FINE_LOCATION">
+          <StackTrace>java.lang.AssertionError: Location access granted without ACCESS_FINE_LOCATION
+	at android.permission.cts.NoLocationPermissionTest.testRegisterDefaultInvalidArgs(NoLocationPermissionTest.java:233)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:444)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2449)</StackTrace>
+        </Failure>
+        <BugReport file_name="bugreport-testRegisterDefaultInvalidArgs.zip" />
+        <Logcat file_name="logcat-testRegisterDefaultInvalidArgs.txt" />
+      </Test>
+      <Test result="pass" name="testVerifyFocusConcurrently" />
+      <Test result="pass" name="testQueryValue" />
+      <Test result="pass" name="testUnregisterCallbackWhenDisabled" />
+      <Test result="pass" name="testGetListenerAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsSecurityTestCases" abi="x86" runtime="53457" done="true" pass="9" total_tests="9">
+    <TestCase name="android.security.cts.KernelSettingsTest">
+      <Test result="pass" name="testGetFocusWhenDisabled" />
+      <Test result="pass" name="testApplyPermission" />
+      <Test result="pass" name="testQueryRequestWhenDisabled" />
+      <Test result="pass" name="testGetSessionForAllAreas" />
+      <Test result="pass" name="testApplyConfigForAllAreas" />
+      <Test result="pass" name="testRegisterAreaConcurrently" />
+      <Test result="pass" name="testUnregisterSession" />
+      <Test result="pass" name="testCheckCallbackWithNull" />
+      <Test result="pass" name="testVerifyRequestAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsSecurityTestCases" abi="x86_64" runtime="50605" done="true" pass="9" total_tests="9">
+    <TestCase name="android.security.cts.KernelSettingsTest">
+      <Test result="pass" name="testGetFocusWhenDisabled" />
+      <Test result="pass" name="testApplyPermission" />
+      <Test result="pass" name="testQueryRequestWhenDisabled" />
+      <Test result="pass" name="testGetSessionForAllAreas" />
+      <Test result="pass" name="testApplyConfigForAllAreas" />
+      <Test result="pass" name="testRegisterAreaConcurrently" />
+      <Test result="pass" name="testUnregisterSession" />
+      <Test result="pass" name="testCheckCallbackWithNull" />
+      <Test result="pass" name="testVerifyRequestAfterRelease" />
+    </TestCase>
+  </Module>
+  <Module name="CtsSensorTestCases" abi="x86_64" runtime="60920" done="true" pass="11" total_tests="11">
+    <TestCase name="android.hardware.cts.SensorTest">
+      <Test result="pass" name="testUpdateStateAfterRelease" />
+      <Test result="pass" name="testCheckSession" />
+      <Test result="pass" name="testQueryBoundsForAllAreas" />
+      <Test result="pass" name="testUnregisterSessionTwice" />
+      <Test result="pass" name="testHandleValueConcurrently" />
+      <Test result="pass" name="testCreateRange" />
+      <Test result="pass" name="testSetValueConcurrently" />
+      <Test result="pass" name="testUpdateRequestWhenDisabled" />
+      <Test result="pass" name="testHandleRangeTwice" />
+      <Test result="pass" name="testApplyValueAfterRelease" />
+      <Test result="pass" name="testReleaseFocusTwice" />
+    </TestCase>
+  </Module>
+  <Module name="CtsTelephonyTestCases" abi="x86_64" runtime="71913" done="true" pass="0" total_tests="12">
+    <TestCase name="android.telephony.cts.TelephonyManagerTest">
+      <Test result="IGNORED" name="testApplyOwnerInvalidArgs" />
+      <Test result="IGNORED" name="testRegisterConfigConcurrently" />
+      <Test result="IGNORED" name="testUpdateRangeConcurrently" />
+      <Test result="IGNORED" name="testApplyConfigInvalidArgs" />
+      <Test result="IGNORED" name="testQueryCallbackConcurrently" />
+      <Test result="IGNORED" name="testVerifyDefaultInvalidArgs" />
+      <Test result="IGNORED" name="testHandleFocusForAllAreas" />
+      <Test result="IGNORED" name="testRegisterConfig" />
+      <Test result="IGNORED" name="testUpdateListenerConcurrently" />
+      <Test result="IGNORED" name="testCreateStateForAllAreas" />
+      <Test result="IGNORED" name="testApplySessionAfterRelease" />
+      <Test result="IGNORED" name="testApplyValueConcurrently" />
+    </TestCase>
+  </Module>
+  <Module name="CtsViewTestCases" abi="x86_64" runtime="121157" done="true" pass="30" total_tests="30">
+    <TestCase name="android.view.cts.ViewTest">
+      <Test result="pass" name="testUnregisterValue" />
+      <Test result="pass" name="testGetPermissionTwice" />
+      <Test result="pass" name="testRegisterOwnerWithNull" />
+      <Test result="pass" name="testHandleListenerForAllAreas" />
+      <Test result="pass" name="testRegisterAreaWhenDisabled" />
+      <Test result="pass" name="testRegisterOwnerWhenDisabled" />
+      <Test result="pass" name="testVerifyCallbackTwice" />
+      <Test result="pass" name="testUpdateStateWhenDisabled" />
+      <Test result="pass" name="testQueryRequestForAllAreas" />
+      <Test result="pass" name="testSetCallbackForAllAreas" />
+      <Test result="pass" name="testSetBounds" />
+      <Test result="pass" name="testGetSessionWithNull" />
+      <Test result="pass" name="testUpdateBoundsWhenDisabled" />
+      <Test result="pass" name="testCheckValueWithNull" />
+      <Test result="pass" name="testHandleRequestConcurrently" />
+      <Test result="pass" name="testSetFlagsForAllAreas" />
+      <Test result="pass" name="testCreateConfigInvalidArgs" />
+      <Test result="pass" name="testGetStateConcurrently" />
+      <Test result="pass" name="testQueryRequestAfterRelease" />
+      <Test result="pass" name="testSetStateInvalidArgs" />
+    </TestCase>
+    <TestCase name="android.view.cts.WindowTest">
+      <Test result="pass" name="testGetFlagsConcurrently" />
+      <Test result="pass" name="testGetListenerForAllAreas" />
+      <Test result="pass" name="testUpdateTimeoutTwice" />
+      <Test result="pass" name="testCheckOwnerWhenDisabled" />
+      <Test result="pass" name="testUpdateFlagsWhenDisabled" />
+      <Test result="pass" name="testCheckFocusForAllAreas" />
+      <Test result="pass" name="testHandlePermissionWhenDisabled" />
+      <Test result="pass" name="testSetRequestWhenDisabled" />
+      <Test result="pass" name="testQueryDefaultInvalidArgs" />
+      <Test result="pass" name="testRegisterTimeoutWhenDisabled" />
+    </TestCase>
+  </Module>
+  <Module name="CtsWidgetTestCases" abi="x86_64" runtime="79420" done="true" pass="16" total_tests="16">
+    <TestCase name="android.widget.cts.TextViewTest">
+      <Test result="pass" name="testUpdateCallbackConcurrently" />
+      <Test result="pass" name="testCreateOwner" />
+      <Test result="pass" name="testUpdateFocusWithNull" />
+      <Test result="pass" name="testApplyStateWhenDisabled" />
+      <Test result="pass" name="testUpdateTimeout" />
+      <Test result="pass" name="testUpdateState" />
+      <Test result="pass" name="testApplyValueWithNull" />
+      <Test result="pass" name="testRegisterCallbackConcurrently" />
+      <Test result="pass" name="testSetBoundsConcurrently" />
+      <Test result="pass" name="testRegisterBoundsAfterRelease" />
+      <Test result="pass" name="testQueryCallbackTwice" />
+      <Test result="pass" name="testGetOwnerWhenDisabled" />
+      <Test result="pass" name="testVerifyOwnerForAllAreas" />
+      <Test result="pass" name="testRegisterConfigInvalidArgs" />
+      <Test result="pass" name="testQueryCallbackInvalidArgs" />
+      <Test result="pass" name="testUnregisterBoundsTwice" />
+    </TestCase>
+  </Module>
+  <Module name="CtsWifiTestCases" abi="x86_64" runtime="73982" done="true" pass="12" total_tests="12">
+    <TestCase name="android.net.wifi.cts.WifiManagerTest">
+      <Test result="pass" name="testSetOwnerWhenDisabled" />
+      <Test result="pass" name="testRegisterListenerWithNull" />
+      <Test result="pass" name="testHandleOwnerAfterRelease" />
+      <Test result="pass" name="testRegisterDefaultConcurrently" />
+      <Test result="pass" name="testCheckDefaultForAllAreas" />
+      <Test result="pass" name="testUnregisterListenerWithNull" />
+      <Test result="pass" name="testGetTimeoutConcurrently" />
+      <Test result="pass" name="testSetDefaultWhenDisabled" />
+      <Test result="pass" name="testUpdateBoundsForAllAreas" />
+      <Test result="pass" name="testCreateCallbackConcurrently" />
+      <Test result="pass" name="testGetTimeoutWithNull" />
+      <Test result="pass" name="testCreateOwnerInvalidArgs" />
+    </TestCase>
+  </Module>
+</Result>
